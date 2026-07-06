@@ -1,0 +1,198 @@
+paths:
+  /user/register:
+    post:
+      summary: Register a new user
+      tags: [Auth]
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required:
+                - email
+                - userName
+                - password
+              properties:
+                email:
+                  type: string
+                userName:
+                  type: string
+                password:
+                  type: string
+                role:
+                  type: string
+      responses:
+        201:
+          description: User saved successfully
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  message:
+                    type: string
+                  user:
+                    $ref: "#/components/schemas/User"
+        409:
+          description: User already exists
+
+  /user/login:
+    post:
+      summary: Login a user
+      tags: [Auth]
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required:
+                - email
+                - password
+              properties:
+                email:
+                  type: string
+                password:
+                  type: string
+      responses:
+        200:
+          description: Login success
+          headers:
+            Set-Cookie:
+              description: Contains the refreshToken
+              schema:
+                type: string
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/AuthResponse"
+        401:
+          description: Invalid credentials
+
+  /user/refresh-token:
+    post:
+      security:
+        - cookieAuth: []
+      summary: Refresh the access token
+      tags: [Auth]
+      responses:
+        200:
+          description: Token refreshed
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/AuthResponse"
+        403:
+          description: Invalid or expired refresh token
+
+  /user/logout:
+    post:
+      summary: Logout a user
+      tags: [Auth]
+      security:
+        - bearerAuth: []
+      responses:
+        200:
+          description: Logout success
+
+  /products:
+    post:
+      summary: Create a new product
+      tags: [Products]
+      security:
+        - bearerAuth: []
+      requestBody:
+        required: true
+        content:
+          multipart/form-data:
+            schema:
+              type: object
+              required:
+                - data
+              properties:
+                image:
+                  type: string
+                  format: binary
+                  description: The product image file
+                data:
+                  type: object
+                  description: Product details in JSON format
+                  required:
+                    - title
+                    - description
+                    - price
+                    - category
+                  properties:
+                    title:
+                      type: string
+                    price:
+                      type: number
+                    description:
+                      type: string
+                    category:
+                      type: string
+      responses:
+        201:
+          description: Product created successfully
+        401:
+          description: Unauthorized
+        422:
+          description: Validation failed
+
+    get:
+      security:
+        - bearerAuth: []
+      summary: Get all products filtrated and sorted
+      tags: [Products]
+      parameters:
+        - in: path
+          name: id
+          required: true # path params must always be required: true
+          schema:
+            type: string
+        - in: query
+          name: page
+          schema:
+            type: integer
+            default: 1
+        - in: query
+          name: minPrice
+          schema:
+            type: number
+            default: 0
+        - in: query
+          name: maxPrice
+          schema:
+            type: number
+        - in: query
+          name: perPage
+          schema:
+            type: integer
+            default: 10
+        - in: query
+          name: search
+          schema:
+            type: string
+        - in: query
+          name: category
+          schema:
+            type: string
+        - in: query
+          name: sort
+          schema:
+            type: string
+            enum: [price_asc, price_desc, newest]
+            default: newest
+      responses:
+        200:
+          description: Products fetched successfully
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  products:
+                    type: array
+                    items:
+                      $ref: "#/components/schemas/Product"

@@ -1,0 +1,5 @@
+{
+  "cartItemAdded": "Items has been added to cart successfully",
+  "cartItemRemoved": "item removed from cart successfully",
+  "cartFetched": "Cart Fetched Successfully."
+}

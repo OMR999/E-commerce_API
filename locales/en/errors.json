@@ -1,0 +1,7 @@
+{
+  "prodIdNotGiven": "No product id has been given.",
+  "prodNotFound": "No product found with that id.",
+  "prodDeleted": "Product has been deleted, you can't add it to the cart.",
+  "userNotFound": "No user Found with that Id.",
+  "ProdNotInCart": "The product is not in the cart."
+}
