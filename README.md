@@ -1,6 +1,6 @@
 # E-Commerce API
 
-A full-featured REST API for an e-commerce platform built with **Node.js**, **Express**, and **MongoDB**. Production-ready with authentication, authorization, product management, shopping cart, and orders.
+A full-featured REST API for an e-commerce platform built with **Node.js**, **TypeScript**, **Express**, and **MongoDB**. Production-ready with authentication, authorization, product management, shopping cart, and orders.
 
 ## 🚀 Features
 
@@ -36,6 +36,7 @@ A full-featured REST API for an e-commerce platform built with **Node.js**, **Ex
 
 | Component          | Technology            |
 | ------------------ | --------------------- |
+| **Language**       | TypeScript            |
 | **Runtime**        | Node.js               |
 | **Framework**      | Express.js v5         |
 | **Database**       | MongoDB + Mongoose v9 |
@@ -52,6 +53,7 @@ A full-featured REST API for an e-commerce platform built with **Node.js**, **Ex
 - Node.js v16+
 - MongoDB (local or Atlas)
 - npm or yarn
+- TypeScript (installed as dev dependency — `npx tsc` to compile)
 
 ## 🚀 Quick Start
 
@@ -77,10 +79,12 @@ MAIL_USER=your-mailtrap-user
 MAIL_PASS=your-mailtrap-password
 ```
 
-### 3. Run Development Server
+### 3. Run the Server
 
 ```bash
-npm start
+npm run dev      # Development — runs TS directly via ts-node (with hot-reload)
+npm run build    # Compile TypeScript → JavaScript into dist/
+npm start        # Production — runs compiled JS from dist/
 ```
 
 Server runs on `http://localhost:5000`
@@ -133,48 +137,55 @@ npm run test:coverage     # Generate coverage report
 
 ```
 E-commerce_API/
-├── app.js                 # Express app configuration
-├── server.js              # Server entry point
-├── package.json
-├── .env                   # Environment variables (gitignored)
-├── config/                # Configuration files
-│   ├── swagger.js         # Swagger/OpenAPI setup
-│   ├── i18n.js            # i18next configuration
-├── controllers/           # Request handlers
-│   ├── userController.js
-│   ├── productController.js
-│   ├── cartController.js
-│   └── orderController.js
-├── services/              # Business logic
-│   ├── userServices.js
-│   ├── productServices.js
-│   ├── cartServices.js
-│   └── orderServices.js
-├── models/                # Mongoose schemas
-│   ├── user.js
-│   ├── product.js
-│   └── order.js
-├── routes/                # API routes
-│   ├── userRoutes.js
-│   ├── productRoutes.js
-│   ├── cartRoutes.js
-│   └── orderRoutes.js
-├── middlewares/           # Express middlewares
-│   ├── auth.js            # JWT authentication
-│   ├── roleAuth.js        # Role-based authorization
-│   ├── validation_result.js
-│   ├── multer.js          # File upload
-│   └── form-data-parse.js
-├── utils/                 # Utility functions
-│   ├── AppError.js        # Custom error class
-│   ├── clearImage.js      # Image cleanup
-│   └── logger.js          # Winston logger
+├── src/                   # TypeScript source files
+│   ├── app.ts             # Express app configuration
+│   ├── server.ts          # Server entry point
+│   ├── config/            # Configuration files
+│   │   ├── swagger.ts     # Swagger/OpenAPI setup
+│   │   ├── db.ts          # MongoDB connection
+│   │   └── i18n.ts        # i18next configuration
+│   ├── controllers/       # Request handlers
+│   │   ├── userController.ts
+│   │   ├── productController.ts
+│   │   ├── cartController.ts
+│   │   └── orderController.ts
+│   ├── services/          # Business logic
+│   │   ├── userServices.ts
+│   │   ├── productServices.ts
+│   │   ├── cartServices.ts
+│   │   └── orderServices.ts
+│   ├── models/            # Mongoose schemas & interfaces
+│   │   ├── user.ts
+│   │   ├── product.ts
+│   │   └── order.ts
+│   ├── routes/            # API routes
+│   │   ├── userRoutes.ts
+│   │   ├── productRoutes.ts
+│   │   ├── cartRoutes.ts
+│   │   └── orderRoutes.ts
+│   ├── middlewares/       # Express middlewares
+│   │   ├── auth.ts        # JWT authentication
+│   │   ├── roleAuth.ts    # Role-based authorization
+│   │   ├── validationResult.ts
+│   │   ├── multer.ts      # File upload
+│   │   └── form-data-parse.ts
+│   ├── utils/             # Utility functions
+│   │   ├── AppError.ts    # Custom error class
+│   │   ├── clearImage.ts  # Image cleanup
+│   │   ├── helpers.ts     # Type assertion helpers
+│   │   └── logger.ts      # Winston logger
+│   ├── types/             # Shared TypeScript types
+│   │   └── index.ts
+│   └── tests/             # Test files
+│       ├── auth.test.ts
+│       ├── product.test.ts
+│       └── setup.ts
+├── dist/                  # Compiled JavaScript output (generated)
 ├── images/                # Uploaded product images
-├── tests/                 # Test files
-│   ├── auth.test.js
-│   ├── product.test.js
-│   └── setup.js
-└── locales/               # i18n translation files
+├── locales/               # i18n translation files
+├── tsconfig.json          # TypeScript configuration
+├── package.json
+└── .env                   # Environment variables (gitignored)
 ```
 
 ## 🔐 Authentication Flow
@@ -187,6 +198,7 @@ E-commerce_API/
 
 ## 🎯 Key Highlights for Interviewers
 
+✅ **TypeScript** - Full type safety with interfaces for models, request types, and global Express augmentation  
 ✅ **RESTful API Design** - Proper HTTP methods, status codes, resource naming  
 ✅ **Clean Architecture** - MVC pattern with separated services layer  
 ✅ **Security Best Practices** - JWT, bcrypt, CORS, rate limiting, input validation  
