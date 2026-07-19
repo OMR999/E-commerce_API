@@ -4,3 +4,5 @@ workspace.code-workspace
 images/
 GEMINI.md 
 logs/
+old converted files/
+dist/
